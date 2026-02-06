@@ -1,0 +1,375 @@
+/* ============================================
+   Hit Hunters — Present (mobile-first)
+   ============================================ */
+
+:root {
+  --color-bg: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-text: #f5f5f5;
+  --color-text-muted: #888;
+  --color-primary: #c41e3a;
+  --color-primary-hover: #e02545;
+  --color-primary-active: #9a1830;
+  --color-primary-disabled: #5a2a32;
+  --color-border: #333;
+  --font-sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --radius: 12px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Screens: only one visible at a time */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: var(--space-md);
+}
+
+.screen--active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Splash ---------- */
+#screen-splash {
+  justify-content: center;
+}
+
+.splash-card {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.splash-text {
+  margin: 0 0 var(--space-xl);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.splash-card .btn {
+  min-width: 200px;
+}
+
+/* ---------- Registration ---------- */
+#screen-register {
+  justify-content: center;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.register-title {
+  margin: 0 0 var(--space-lg);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.register-form input {
+  width: 100%;
+  padding: var(--space-md);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.register-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.25);
+}
+
+.register-form input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Remove number input spinners on desktop if desired; keep for touch */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.4);
+}
+
+.btn--primary {
+  margin-top: var(--space-sm);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active:not(:disabled) {
+  background: var(--color-primary-active);
+  transform: scale(0.98);
+}
+
+.btn--primary:disabled {
+  background: var(--color-primary-disabled);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* ---------- Language switcher ---------- */
+.lang-switcher {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.lang-switcher--bottom {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0;
+}
+
+.lang-btn {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.lang-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+}
+
+.lang-btn[aria-pressed="true"] {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: rgba(196, 30, 58, 0.15);
+}
+
+/* ---------- Present (button) screen ---------- */
+#screen-button {
+  position: relative;
+  padding-top: var(--space-xl);
+  padding-bottom: 4rem;
+}
+
+.present-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.present-logo {
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto var(--space-md);
+}
+
+.present-logo[hidden] {
+  display: none;
+}
+
+.present-brand {
+  margin: 0 0 var(--space-md);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+}
+
+.present-label {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.present-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-md);
+}
+
+/* One huge red button */
+.present-btn {
+  width: min(280px, 85vw);
+  height: min(280px, 85vw);
+  max-width: 320px;
+  max-height: 320px;
+  border: none;
+  border-radius: 50%;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  font-weight: 700;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: var(--color-primary);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 8px 32px rgba(196, 30, 58, 0.35);
+}
+
+.present-btn:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: scale(1.02);
+  box-shadow: 0 12px 40px rgba(196, 30, 58, 0.45);
+}
+
+.present-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.present-btn:disabled {
+  background: var(--color-primary-disabled);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+.present-btn:focus {
+  outline: none;
+}
+
+.present-btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.5);
+}
+
+.present-confirmation {
+  margin-top: var(--space-xl);
+  font-size: 1rem;
+  color: #4ade80;
+  text-align: center;
+  max-width: 320px;
+}
+
+.present-confirmation[hidden] {
+  display: none;
+}
+
+.present-next-round {
+  margin-top: var(--space-lg);
+}
+
+.present-next-round[hidden] {
+  display: none;
+}
+
+.btn--secondary {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-text-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 480px) {
+  .screen {
+    padding: var(--space-xl);
+  }
+
+  .register-card {
+    padding: var(--space-xl) 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .present-logo {
+    max-width: 260px;
+  }
+
+  .present-btn {
+    width: 300px;
+    height: 300px;
+    font-size: 1.5rem;
+  }
+}

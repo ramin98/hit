@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hit Hunters — Present</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Splash: Hit Hunters Presents -->
+  <main id="screen-splash" class="screen screen--active">
+    <div class="splash-card">
+      <p class="splash-text">Hit Hunters Presents</p>
+      <button type="button" class="btn btn--primary" id="btn-splash-continue">Continue</button>
+    </div>
+  </main>
+
+  <!-- Registration screen -->
+  <main id="screen-register" class="screen">
+    <div class="register-card">
+      <h1 class="register-title" data-i18n="registerTitle">Registration</h1>
+      <form id="form-register" class="register-form" novalidate>
+        <label for="guest-name" class="label" data-i18n="guestName">Name for the night</label>
+        <input type="text" id="guest-name" name="guestName" required autocomplete="name" maxlength="200" placeholder="">
+        <label for="table-number" class="label" data-i18n="tableNumber">Table Number</label>
+        <input type="number" id="table-number" name="tableNumber" required min="1" max="9999" step="1" placeholder="">
+        <button type="submit" class="btn btn--primary" id="btn-continue" data-i18n="continue">Continue</button>
+      </form>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru" aria-label="Russian">RU</button>
+      <button type="button" class="lang-btn" data-lang="az" aria-label="Azerbaijani">AZ</button>
+    </div>
+  </main>
+
+  <!-- Button (Present) screen -->
+  <main id="screen-button" class="screen">
+    <header class="present-header">
+      <img src="" alt="" class="present-logo" id="logo-hit-hunters" width="200" height="80" hidden>
+      <p class="present-brand" id="brand-hit-hunters">Hit Hunters</p>
+      <p class="present-label" data-i18n="present">Present</p>
+    </header>
+    <div class="present-body">
+      <button type="button" class="present-btn" id="btn-present" data-i18n="pressButton" disabled>
+        Press the button
+      </button>
+      <button type="button" class="btn btn--secondary present-next-round" id="btn-next-round" data-i18n="nextRound" hidden>Next round</button>
+      <p id="present-confirmation" class="present-confirmation" aria-live="polite" hidden></p>
+    </div>
+    <div class="lang-switcher lang-switcher--bottom">
+      <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru" aria-label="Russian">RU</button>
+      <button type="button" class="lang-btn" data-lang="az" aria-label="Azerbaijani">AZ</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
