@@ -16,7 +16,7 @@
 
   // Round API — для авто-сброса кнопки, когда админ нажимает «Start new round». Должен указывать на ваш api/round (например Vercel).
   // GET возвращает { roundId }, POST с key запускает раунд и бот шлёт сообщение в Telegram.
-  var ROUND_API_URL = ''; // e.g. https://your-app.vercel.app/api/round
+  var ROUND_API_URL = 'https://hit-hunters.netlify.app/api/round'; // e.g. https://your-app.vercel.app/api/round
   var ROUND_POLL_MS = 3000;
 
   // ---------------------------------------------------------------------------
@@ -376,3 +376,4 @@
     init();
   }
 })();
+
