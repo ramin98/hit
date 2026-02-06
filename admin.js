@@ -14,7 +14,7 @@
   var REFRESH_MS = 4000;
 
   // URL API раунда (тот же, что в app.js ROUND_API_URL). При «Start new round» POST с key → бот шлёт в Telegram.
-  var ROUND_API_URL = '';
+  var ROUND_API_URL = 'https://hit-hunters.netlify.app/api/round';
   var ROUND_API_KEY = ADMIN_KEY;
 
   var ROUND_STORAGE_KEY = 'hit_hunters_round_start_update_id';
@@ -230,3 +230,4 @@
     init();
   }
 })();
+
